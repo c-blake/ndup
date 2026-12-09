@@ -7,7 +7,7 @@ const sq = '\''                         # Single Quote
 
 var Pre* = ""           # GLOBALS       # Preprocessor; e.g. "catz $1"
 var Dir* = ".like"                      # Where to put .tok, foo.NIf metadata
-var Tok* = ".tok.Dn"                    # \n-termd token file (\n NOT IN tokens)
+var Tok* = ".toks"                      # \n-termd token file (\n NOT IN tokens)
 var tId: Table[MSlice, Id]              # tokenData -> tokenId table
 var fToks: File; var tO: int            # To append new tokens as discovered
 
@@ -143,7 +143,7 @@ proc naiveBayesW(gs, bs: seq[V]): V =   # Something rather different from tfIdf
     if w != 0'f32: result.add (id, w)
   unitizeL2 result
 # DRIVER program
-proc like(pre="", dir=".like", tok=".tok.Dn", word="", fmt="",
+proc like(pre="", dir=".like", tok=".toks", word="", fmt="",
           gs: seq[string]= @[], bs: seq[string]= @[], qs: seq[string]) =
   Pre = pre; Dir = dir; Tok = tok       # Apply passed args to globals
   if word.len > 0: (wordCs = {}; for c in word: wordCs.incl c)
@@ -177,5 +177,5 @@ when isMainModule: include cligen/mergeCfgEnv; dispatch like, help={
   "gs"  : "goods - upweight vs. centroid(these)",
   "bs"  : "bads - downweight vs. centroid(these)",
   "qs"  : "paths to score"}, doc="""Similar document system.  Stores tokens as
-lines in `.tok.Dn` & (tokId, weight) .NIf files (auto-updated as sources are).
+lines in `.toks` & (tokId, weight) .NIf files (auto-updated as sources are).
 Without `g|b`, only ingest args."""
